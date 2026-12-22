@@ -1,0 +1,307 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>WAY STUDIO</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- HEADER -->
+  <header class="header" id="top">
+    <div class="header__logo">
+      <img src="way_logo.svg" alt="WAY STUDIO" class="logo-img" />
+    </div>
+    <nav class="header__nav">
+      <a href="#about" class="nav-link">О бренде</a>
+      <a href="#catalog" class="nav-link">Каталог</a>
+    </nav>
+    <div class="header__icons">
+      <button class="icon-btn" aria-label="Избранное" onclick="scrollToSection('wishlist')">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/>
+        </svg>
+      </button>
+      <button class="icon-btn" aria-label="Корзина" onclick="scrollToSection('cart')">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M6 2L3 6v14a2 2 0 002 2h14a2 2 0 002-2V6l-3-4z"/>
+          <line x1="3" y1="6" x2="21" y2="6"/>
+          <path d="M16 10a4 4 0 01-8 0"/>
+        </svg>
+      </button>
+    </div>
+    <button class="hamburger" aria-label="Меню" onclick="toggleMobileMenu()">
+      <span></span><span></span><span></span>
+    </button>
+  </header>
+
+  <!-- MOBILE MENU -->
+  <div class="mobile-menu" id="mobile-menu">
+    <div class="mobile-menu__inner">
+      <button class="mobile-menu__close" onclick="toggleMobileMenu()">✕</button>
+      <nav class="mobile-menu__nav">
+        <a href="#about" onclick="toggleMobileMenu()">О бренде</a>
+        <a href="#catalog" onclick="toggleMobileMenu()">Каталог</a>
+        <a href="#delivery" onclick="toggleMobileMenu()">Доставка</a>
+        <a href="#faq" onclick="toggleMobileMenu()">FAQ</a>
+      </nav>
+    </div>
+  </div>
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="hero__content">
+      <h1 class="hero__title">
+        STILL DIFFERENT&nbsp;–<br>
+        NOT ROUND ANYMORE&nbsp;–<br>
+        AS IF USEFUL&nbsp;– FOUND AT HOME
+      </h1>
+    </div>
+  </section>
+
+  <!-- INTRO -->
+  <section class="intro">
+      <p class="intro__text">
+        WAY STUDIO — авторские украшения из белой бронзы. Ручная работа, небольшие тиражи, домашняя мастерская. Каждое кольцо или кулон сначала существует в воске, потом отливается в металле и полируется до готовности. В каталоге — готовые украшения из наличия. Можно выбрать размер, посмотреть вес, цену и сразу написать. Если подходящего размера нет или хочется изменить дизайн, работаем индивидуальные заказы.
+      </p>
+  </section>
+
+  <!-- CATALOG -->
+  <section class="catalog" id="catalog">
+    <div class="catalog__grid">
+
+      <!-- Карточка 1 -->
+      <article class="product-card">
+        <div class="product-card__img-wrap">
+          <img src="picture1.png" alt="Кольцо Three Paths" class="product-card__img product-card__img--default" />
+          <img src="Hover.png"    alt="Кольцо Three Paths — на руке" class="product-card__img product-card__img--hover" />
+        </div>
+        <div class="product-card__info">
+          <div class="product-card__meta">
+            <div>
+              <p class="product-card__name">Кольцо "Three Paths"</p>
+              <p class="product-card__price">3&nbsp;499&nbsp;₽</p>
+            </div>
+            <div class="product-card__actions">
+              <button class="icon-btn product-card__heart" aria-label="В избранное" onclick="toggleHeart(this)">
+                <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
+              </button>
+              <button class="icon-btn product-card__basket" aria-label="В корзину" onclick="addToCart(this,'Кольцо Three Paths',3499)">
+                <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M6 2L3 6v14a2 2 0 002 2h14a2 2 0 002-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 01-8 0"/></svg>
+              </button>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <!-- Карточка 2 -->
+      <article class="product-card">
+        <div class="product-card__img-wrap">
+          <img src="picture2.png" alt="Кольцо Bloom" class="product-card__img product-card__img--default" />
+          <img src="Hover.png"  alt="Кольцо Bloom — на руке" class="product-card__img product-card__img--hover" />
+        </div>
+        <div class="product-card__info">
+          <div class="product-card__meta">
+            <div>
+              <p class="product-card__name">Кольцо "Bloom"</p>
+              <p class="product-card__price">2&nbsp;999&nbsp;₽</p>
+            </div>
+            <div class="product-card__actions">
+              <button class="icon-btn product-card__heart" aria-label="В избранное" onclick="toggleHeart(this)">
+                <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
+              </button>
+              <button class="icon-btn product-card__basket" aria-label="В корзину" onclick="addToCart(this,'Кольцо Bloom',2999)">
+                <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M6 2L3 6v14a2 2 0 002 2h14a2 2 0 002-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 01-8 0"/></svg>
+              </button>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <!-- Карточка 3 -->
+      <article class="product-card">
+        <div class="product-card__img-wrap">
+          <img src="picture3.png" alt="Кольцо The Button" class="product-card__img product-card__img--default" />
+          <img src="Hover.png"  alt="Кольцо The Button — на руке" class="product-card__img product-card__img--hover" />
+        </div>
+        <div class="product-card__info">
+          <div class="product-card__meta">
+            <div>
+              <p class="product-card__name">Кольцо "The Button"</p>
+              <p class="product-card__price">2&nbsp;999&nbsp;₽</p>
+            </div>
+            <div class="product-card__actions">
+              <button class="icon-btn product-card__heart" aria-label="В избранное" onclick="toggleHeart(this)">
+                <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
+              </button>
+              <button class="icon-btn product-card__basket" aria-label="В корзину" onclick="addToCart(this,'Кольцо The Button',2999)">
+                <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M6 2L3 6v14a2 2 0 002 2h14a2 2 0 002-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 01-8 0"/></svg>
+              </button>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <!-- Карточка 4 -->
+      <article class="product-card">
+        <div class="product-card__img-wrap">
+          <img src="picture4.png" alt="Кольцо Heavy Ball" class="product-card__img product-card__img--default" />
+          <img src="Hover.png"  alt="Кольцо Heavy Ball — на руке" class="product-card__img product-card__img--hover" />
+        </div>
+        <div class="product-card__info">
+          <div class="product-card__meta">
+            <div>
+              <p class="product-card__name">Кольцо "Heavy Ball"</p>
+              <p class="product-card__price">2&nbsp;599&nbsp;₽</p>
+            </div>
+            <div class="product-card__actions">
+              <button class="icon-btn product-card__heart" aria-label="В избранное" onclick="toggleHeart(this)">
+                <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
+              </button>
+              <button class="icon-btn product-card__basket" aria-label="В корзину" onclick="addToCart(this,'Кольцо Heavy Ball',2599)">
+                <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M6 2L3 6v14a2 2 0 002 2h14a2 2 0 002-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 01-8 0"/></svg>
+              </button>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <!-- Карточка 5 — широкая -->
+      <article class="product-card product-card--wide">
+        <div class="product-card__img-wrap">
+          <img src="picture5.png" alt="Кольцо Melt" class="product-card__img product-card__img--default" />
+          <img src="Hover.png"  alt="Кольцо Melt — на руке" class="product-card__img product-card__img--hover" />
+        </div>
+        <div class="product-card__info">
+          <div class="product-card__meta">
+            <div>
+              <p class="product-card__name">Кольцо "Melt"</p>
+              <p class="product-card__price">3&nbsp;699&nbsp;₽</p>
+            </div>
+            <div class="product-card__actions">
+              <button class="icon-btn product-card__heart" aria-label="В избранное" onclick="toggleHeart(this)">
+                <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
+              </button>
+              <button class="icon-btn product-card__basket" aria-label="В корзину" onclick="addToCart(this,'Кольцо Melt',3699)">
+                <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M6 2L3 6v14a2 2 0 002 2h14a2 2 0 002-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 01-8 0"/></svg>
+              </button>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <!-- Карточка 6 — широкая -->
+      <article class="product-card product-card--wide">
+        <div class="product-card__img-wrap">
+          <img src="picture6.png" alt="Кольцо Base" class="product-card__img product-card__img--default" />
+          <img src="Hover.png"  alt="Кольцо Base — на руке" class="product-card__img product-card__img--hover" />
+        </div>
+        <div class="product-card__info">
+          <div class="product-card__meta">
+            <div>
+              <p class="product-card__name">Кольцо "Base"</p>
+              <p class="product-card__price">2&nbsp;799&nbsp;₽</p>
+            </div>
+            <div class="product-card__actions">
+              <button class="icon-btn product-card__heart" aria-label="В избранное" onclick="toggleHeart(this)">
+                <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
+              </button>
+              <button class="icon-btn product-card__basket" aria-label="В корзину" onclick="addToCart(this,'Кольцо Base',2799)">
+                <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M6 2L3 6v14a2 2 0 002 2h14a2 2 0 002-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 01-8 0"/></svg>
+              </button>
+            </div>
+          </div>
+        </div>
+      </article>
+
+    </div>
+  </section>
+
+  <!-- ACCORDION: О бренде / Доставка / FAQ -->
+  <section class="accordion-sections">
+
+    <div class="accordion-item accordion-item--about" id="about">
+      <button class="accordion-item__header" onclick="toggleAccordion(this)">
+        <h2>О бренде</h2>
+        <span class="accordion-item__arrow">+</span>
+      </button>
+      <div class="accordion-item__body">
+        <div class="accordion-item__content">
+          <p>WAY STUDIO — это моя маленькая вселенная, созданная дома, своими руками и с огромной любовью к деталям. Я не просто делаю украшения — я прохожу каждый этап от идеи в голове до финальной полировки готового кольца.</p>
+          <p>Каждое кольцо с желанием творить и выражаться себя через металл. Каждое моё кольцо — это авторская вещь из белой бронзы, которая рождается в формате хэндмейд. Это значит, что у меня нет конвейеров и идеальной заводской симметрии. Зато есть душа, вложенная в каждую форму.</p>
+          <p>Я работаю в своей мастерской каждый день. Моя философия проста: создавать вещи, которые кажутся одновременно случайными и при этом имеют свой характер и историю.</p>
+          <p>Каждое украшение получается чем-то особенным из-за эффекта материала Melt, игривая угловатость The Button или изящная чашка Base с шёлковой матовостью. Каждое кольцо — единственное в своём роде.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="accordion-item accordion-item--delivery" id="delivery">
+      <button class="accordion-item__header" onclick="toggleAccordion(this)">
+        <h2>Доставка</h2>
+        <span class="accordion-item__arrow">+</span>
+      </button>
+      <div class="accordion-item__body">
+        <div class="accordion-item__content">
+          <p>Я отправляю украшения Яндекс Доставкой по всей России. Стоимость рассчитывается по тарифам для вашего города — я назову точную сумму перед оформлением.</p>
+          <p><strong>Сроки.</strong> Если вещь есть в наличии, отправлю в течение одного-двух дней после оплаты. Под заказ — 8–10 дней. Я работаю одна, поэтому не тороплю процесс, но всегда держу в курсе и присылаю фото.</p>
+          <p><strong>Перед отправкой.</strong> Всегда записываю короткое видео или фото украшения при хорошем освещении. Так вы точно увидите, что получат вас. Всегда готова задать вопросы до того, как украшение уйдёт в службу доставки.</p>
+          <p><strong>Самовывоз в Москве.</strong> Мои украшения лежат в магазине «Твоя Полка» на Мясницкой, 13с3. Можно примерить, подобрать размер и забрать сразу.</p>
+          <p><strong>Отслеживание.</strong> После отправки пришлю трек-номер и ссылку. Если что-то пошло не так — напишите мне в Telegram, я всегда на связи.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="accordion-item accordion-item--faq" id="faq">
+      <button class="accordion-item__header" onclick="toggleAccordion(this)">
+        <h2>FAQ</h2>
+        <span class="accordion-item__arrow">+</span>
+      </button>
+      <div class="accordion-item__body">
+        <div class="accordion-item__content">
+          <p><strong>Из чего сделаны украшения?</strong><br>Белая бронза — сплав меди, цинка и олова. Хорошо держит форму, не темнеет, подходит для повседневной носки.</p>
+          <p><strong>Можно заказать свой размер?</strong><br>Да. Напишите мне в Telegram — уточним размер и доработаем под вас.</p>
+          <p><strong>Как ухаживать?</strong><br>Протирать мягкой тканью, хранить в закрытой коробочке. Избегать химии и воды при активном использовании.</p>
+          <p><strong>Можно изменить дизайн?</strong><br>Да, работаю с индивидуальными заказами. Пишите в Telegram — обсудим детали.</p>
+        </div>
+      </div>
+    </div>
+
+  </section>
+
+  <!-- ИЗБРАННОЕ -->
+  <section class="side-section" id="wishlist">
+    <div class="container">
+      <h2 class="side-section__title">Избранное</h2>
+      <div id="wishlist-content">
+        <p class="side-section__empty">В избранном нет товаров.</p>
+      </div>
+      <a href="#catalog" class="btn-outline">В КАТАЛОГ</a>
+    </div>
+  </section>
+
+  <!-- КОРЗИНА -->
+  <section class="side-section" id="cart">
+    <div class="container">
+      <h2 class="side-section__title">Корзина</h2>
+      <div id="cart-content">
+        <p class="side-section__empty">Ваша корзина пуста.</p>
+      </div>
+      <a href="#catalog" class="btn-outline">В КАТАЛОГ</a>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <div class="footer__links">
+      <a href="https://t.me/waystudio" target="_blank" class="footer__link">TELEGRAM</a>
+      <a href="https://tiktok.com/@waystudio" target="_blank" class="footer__link">TIKTOK</a>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>

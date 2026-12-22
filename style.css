@@ -1,0 +1,491 @@
+/* =============================================
+   WAY STUDIO — stylesheet v3
+   ============================================= */
+
+@font-face {
+  font-family: 'Coolvetica';
+  src: local('Coolvetica'),
+       url('https://fonts.cdnfonts.com/s/16174/coolveticarg.woff') format('woff');
+  font-weight: 400;
+  font-style: normal;
+}
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+  --black:        #000;
+  --white:        #fff;
+  --gray-light:   #f4f4f4;
+  --gray-mid:     #888;
+  --gray-border:  #d6d6d6;
+  --pink:         #e040a0;
+
+  --font-heading: 'Coolvetica', 'Impact', 'Arial Black', sans-serif;
+  --font-body:    'Inter', 'Helvetica Neue', Arial, sans-serif;
+
+  --header-h: 58px;
+
+  /* ---- Отступы от краев по брейкпоинтам ---- */
+  --pad: 84px;   /* desktop */
+}
+
+html { scroll-behavior: smooth; }
+
+body {
+  font-family: var(--font-body);
+  font-size: 14px;
+  line-height: 1.65;
+  color: var(--black);
+  background: var(--white);
+  -webkit-font-smoothing: antialiased;
+}
+
+img    { display: block; max-width: 100%; }
+a      { text-decoration: none; color: inherit; }
+button { cursor: pointer; background: none; border: none; padding: 0; font: inherit; }
+
+/* ---- Container — используется везде где нужен отступ ---- */
+.container {
+  max-width: 1440px;
+  margin: 0 auto;
+  padding: 0 var(--pad);
+}
+
+/* =============================================
+   HEADER
+   ============================================= */
+.header {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  background: var(--white);
+  height: var(--header-h);
+  display: flex;
+  align-items: center;
+  /* хедер тоже с отступом 84px */
+  padding: 0 var(--pad);
+  border-bottom: 1px solid var(--gray-border);
+  gap: 20px;
+}
+
+.logo-img {
+  height: 32px;
+  width: auto;
+  display: block;
+}
+
+.header__nav {
+  display: flex;
+  gap: 28px;
+  margin-left: auto;
+}
+
+.nav-link {
+  font-size: 14px;
+  transition: opacity .2s;
+}
+.nav-link:hover { opacity: .45; }
+
+.header__icons {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.icon-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--black);
+  transition: color .2s;
+}
+.icon-btn:hover { color: var(--gray-mid); }
+.icon-btn.active svg { fill: var(--pink); stroke: var(--pink); }
+
+/* Hamburger — mobile only */
+.hamburger {
+  display: none;
+  flex-direction: column;
+  gap: 5px;
+  padding: 4px;
+  margin-left: 8px;
+}
+.hamburger span {
+  display: block;
+  width: 22px; height: 2px;
+  background: var(--black);
+}
+
+/* =============================================
+   MOBILE MENU
+   ============================================= */
+.mobile-menu {
+  display: none;
+  position: fixed;
+  inset: 0;
+  z-index: 200;
+  background: var(--white);
+}
+.mobile-menu.open { display: flex; }
+
+.mobile-menu__inner {
+  width: 100%;
+  padding: 76px 32px 40px;
+  display: flex;
+  flex-direction: column;
+}
+
+.mobile-menu__close {
+  position: absolute;
+  top: 16px; right: 20px;
+  font-size: 22px;
+}
+
+.mobile-menu__nav {
+  display: flex;
+  flex-direction: column;
+  gap: 30px;
+}
+.mobile-menu__nav a {
+  font-size: 28px;
+  font-weight: 500;
+  letter-spacing: -.5px;
+}
+
+/* =============================================
+   HERO — на всю ширину, без отступов
+   ============================================= */
+.hero {
+  position: relative;
+  width: 100%;
+  height: clamp(260px, 48vw, 540px);
+  background: #0e0e0e url('header.jpg') center / cover no-repeat;
+  display: flex;
+  align-items: flex-end;
+  /* НЕТ padding по бокам — картинка на всю ширину */
+}
+.hero::after {
+  content: '';
+  position: absolute; inset: 0;
+  background: rgba(0,0,0,.38);
+}
+
+/* Текст внутри hero — с отступом как у container */
+.hero__content {
+  position: relative;
+  z-index: 1;
+  padding: 28px var(--pad);
+  width: 100%;
+}
+
+.hero__title {
+  font-family: var(--font-heading);
+  font-size: clamp(22px, 4.2vw, 68px);
+  font-weight: 400;
+  line-height: 1.05;
+  text-transform: uppercase;
+  color: var(--white);
+  letter-spacing: .5px;
+  /* hover: 50% прозрачность */
+  transition: opacity .2s;
+  cursor: default;
+  display: inline-block;
+}
+.hero__title:hover { opacity: .5; }
+
+/* =============================================
+   INTRO — отступ через container
+   ============================================= */
+.intro {
+  border-bottom: 1px solid var(--gray-border);
+  padding: 28px var(--pad) 32px;
+}
+
+.intro__text {
+  font-size: 13px;
+  line-height: 1.75;
+  color: #1a1a1a;
+  max-width: 100%;
+}
+
+/* =============================================
+   CATALOG GRID — с отступами по бокам
+   ============================================= */
+.catalog {
+  border-bottom: 1px solid var(--gray-border);
+  padding: 0 var(--pad);
+}
+
+.catalog__grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  border-left: 1px solid var(--gray-border);
+  border-top: 1px solid var(--gray-border);
+}
+
+/* --- Product card --- */
+.product-card {
+  border-right: 1px solid var(--gray-border);
+  border-bottom: 1px solid var(--gray-border);
+  display: flex;
+  flex-direction: column;
+}
+
+.product-card--wide { grid-column: span 2; }
+
+/* ---- Hover swap: ключевое исправление ----
+   Оба img абсолютные внутри relative-обёртки.
+   aspect-ratio задаёт высоту обёртке через padding-trick,
+   но нам нужен position:relative + фиксированная высота.
+   Используем padding-top для соотношения. */
+.product-card__img-wrap {
+  position: relative;
+  overflow: hidden;
+  background: var(--gray-light);
+  /* aspect-ratio через padding-top */
+  padding-top: 133%; /* 3:4 */
+}
+.product-card--wide .product-card__img-wrap {
+  padding-top: 66.6%; /* 3:2 */
+}
+
+.product-card__img {
+  position: absolute;
+  top: 0; left: 0;
+  width: 100%; height: 100%;
+  object-fit: cover;
+  transition: opacity .35s ease;
+}
+
+.product-card__img--default { opacity: 1; }
+.product-card__img--hover   { opacity: 0; }
+
+/* hover срабатывает на всей карточке */
+.product-card:hover .product-card__img--default { opacity: 0; }
+.product-card:hover .product-card__img--hover   { opacity: 1; }
+
+/* Card info */
+.product-card__info { padding: 10px 14px 14px; }
+
+.product-card__meta {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 8px;
+}
+.product-card__name  { font-size: 12px; color: #222; margin-bottom: 2px; }
+.product-card__price { font-size: 13px; font-weight: 500; }
+
+.product-card__actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-shrink: 0;
+  margin-top: 2px;
+}
+
+.product-card__heart.active svg path {
+  fill: var(--pink);
+  stroke: var(--pink);
+}
+
+/* =============================================
+   ACCORDION — на всю ширину, без отступов
+   ============================================= */
+.accordion-sections { border-bottom: 1px solid var(--gray-border); }
+
+.accordion-item {
+  border-bottom: 1px solid rgba(255,255,255,.15);
+  position: relative;
+  overflow: hidden;
+}
+
+.accordion-item--about    { background: #111 url('1.png') center / cover no-repeat; }
+.accordion-item--delivery { background: #111 url('2.png') center / cover no-repeat; }
+.accordion-item--faq      { background: #111 url('3.png') center / cover no-repeat; }
+
+.accordion-item::before {
+  content: '';
+  position: absolute; inset: 0;
+  background: rgba(0,0,0,.52);
+  pointer-events: none;
+}
+
+/* Заголовок аккордеона — НЕТ отступов, на всю ширину */
+.accordion-item__header {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  /* горизонтальный padding = var(--pad) чтобы совпадал с остальными блоками,
+     но сам блок на полную ширину — это ок по дизайну */
+  padding: 26px var(--pad);
+  text-align: left;
+  color: var(--white);
+  transition: opacity .2s;
+}
+.accordion-item__header:hover { opacity: .8; }
+
+.accordion-item__header h2 {
+  font-family: var(--font-heading);
+  font-size: clamp(22px, 3.8vw, 52px);
+  font-weight: 400;
+  text-transform: uppercase;
+  letter-spacing: .5px;
+  line-height: 1;
+}
+
+.accordion-item__arrow {
+  font-size: 26px;
+  font-weight: 300;
+  transition: transform .3s;
+  flex-shrink: 0;
+  color: var(--white);
+}
+.accordion-item.open .accordion-item__arrow { transform: rotate(45deg); }
+
+.accordion-item__body {
+  position: relative;
+  z-index: 1;
+  max-height: 0;
+  overflow: hidden;
+  transition: max-height .4s ease;
+}
+.accordion-item.open .accordion-item__body { max-height: 700px; }
+
+.accordion-item__content {
+  padding: 0 var(--pad) 28px;
+  color: rgba(255,255,255,.9);
+  font-size: 14px;
+  line-height: 1.75;
+}
+.accordion-item__content p { margin-bottom: 12px; }
+.accordion-item__content p:last-child { margin-bottom: 0; }
+
+/* =============================================
+   SIDE SECTIONS (Wishlist / Cart) — с отступом
+   ============================================= */
+.side-section {
+  padding: 40px 0;
+  border-bottom: 1px solid var(--gray-border);
+}
+/* используют .container внутри */
+
+.side-section__title {
+  font-family: var(--font-heading);
+  font-size: clamp(30px, 5vw, 64px);
+  font-weight: 400;
+  letter-spacing: .5px;
+  margin-bottom: 16px;
+  line-height: 1;
+}
+
+.side-section__empty {
+  font-size: 13px;
+  color: var(--gray-mid);
+  margin-bottom: 20px;
+}
+
+.cart-item, .wishlist-item {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 10px 0;
+  border-bottom: 1px solid var(--gray-border);
+  font-size: 13px;
+}
+.cart-item__name, .wishlist-item__name { flex: 1; }
+.cart-item__price { font-weight: 500; }
+.cart-item__remove, .wishlist-item__remove {
+  color: var(--gray-mid);
+  font-size: 15px;
+  padding: 0 4px;
+  transition: color .2s;
+}
+.cart-item__remove:hover,
+.wishlist-item__remove:hover { color: var(--black); }
+
+.cart-total {
+  margin-top: 14px;
+  font-weight: 600;
+  font-size: 14px;
+}
+
+/* =============================================
+   BUTTONS
+   ============================================= */
+.btn-outline {
+  display: inline-block;
+  margin-top: 16px;
+  padding: 11px 30px;
+  border: 1.5px solid var(--black);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 1.8px;
+  text-transform: uppercase;
+  color: var(--black);
+  background: var(--white);
+  transition: background .2s, color .2s;
+}
+.btn-outline:hover {
+  background: var(--black);
+  color: var(--white);
+}
+
+/* =============================================
+   FOOTER — с отступом
+   ============================================= */
+.footer {
+  padding: 26px var(--pad);
+  display: flex;
+  justify-content: center;
+  border-top: 1px solid var(--gray-border);
+}
+.footer__links { display: flex; gap: 40px; }
+.footer__link {
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 1.8px;
+  text-transform: uppercase;
+  transition: opacity .2s;
+}
+.footer__link:hover { opacity: .4; }
+
+/* =============================================
+   TABLET ≤ 1024px  →  pad = 42px
+   ============================================= */
+@media (max-width: 1024px) {
+  :root { --pad: 42px; }
+
+  .catalog__grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  .product-card--wide { grid-column: span 2; }
+  .product-card--wide .product-card__img-wrap { padding-top: 50%; }
+}
+
+/* =============================================
+   MOBILE ≤ 600px  →  pad = 24px
+   ============================================= */
+@media (max-width: 600px) {
+  :root { --pad: 24px; }
+
+  .header { padding: 0 var(--pad); }
+  .header__nav { display: none; }
+  .hamburger { display: flex; }
+
+  .hero { height: clamp(220px, 58vw, 360px); }
+
+  .catalog__grid { grid-template-columns: repeat(2, 1fr); }
+  .product-card--wide { grid-column: span 2; }
+  .product-card--wide .product-card__img-wrap { padding-top: 75%; }
+
+  .side-section__title { font-size: clamp(28px, 9vw, 48px); }
+  .accordion-item__header h2 { font-size: clamp(20px, 7vw, 36px); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { transition: none !important; }
+}
